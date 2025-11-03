@@ -1,0 +1,199 @@
+/* Estilos Gerais */
+body {
+    font-family: 'Arial Black', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #383838; 
+    color: #fff;
+    transition: background-color 0.5s ease;
+}
+
+.hidden { display: none !important; }
+
+/* Estilos do Painel de Controle */
+.container { background-color: #2e2e2e; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); text-align: center; width: 90%; max-width: 800px; display: flex; flex-direction: column; gap: 20px; }
+.timer-controls { background-color: #222; padding: 15px; border-radius: 8px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.full-width-btn { width: 100%; margin-top: 20px; }
+/* Input do recado rápido */
+#quick-message-controls input[type="text"] { width: 95%; }
+#quick-message-controls .input-row { display: flex; align-items: center; gap: 10px; } /* Ajuste para o color picker */
+
+
+/* Estilos de Preview */
+.preview-grid { 
+    display: grid; 
+    grid-template-rows: 1fr 1fr 1fr; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 10px; 
+    height: 350px; 
+    background-color: black; 
+    padding: 10px; 
+    border-radius: 5px; 
+}
+.preview-top-left { grid-area: 1 / 1 / 2 / 2; } 
+.preview-top-right { grid-area: 1 / 2 / 2 / 3; } 
+.preview-bottom-full { 
+    grid-area: 2 / 1 / 4 / 3; 
+    position: relative; /* Necessário para a sobreposição do recado */
+} 
+
+.message-preview { order: 1; font-size: 14px; font-weight: bold; color: white; margin-bottom: 5px; margin-top: 0; }
+.timer-preview { order: 2; font-weight: 900; font-size: 24px; line-height: 1; transition: font-size 0.3s ease, color 0.3s; }
+.timer-preview.alert { color: red !important; }
+.message-preview.exceeded-text { color: red; font-weight: bold; }
+/* Estilos de Alarme */  
+.timer.alert { color: red !important; text-shadow: 0 0 15px rgba(255, 0, 0, 0.8) !important; }
+.timer.blink { animation: blink-animation 0.5s steps(1, start) infinite; }
+@keyframes blink-animation { 0% { opacity: 1; } 49% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 0; } }
+
+
+/* --- VISUALIZAÇÃO DE PALCO (TELA CHEIA) --- */
+.stage-view {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    z-index: 1000;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.stage-grid { width: 100%; height: 100%; display: grid; grid-template-rows: 30% 70%; grid-template-columns: 1fr 1fr; gap: 0; }
+.stage-top-left { grid-row: 1 / 2; grid-column: 1 / 2; box-sizing: border-box; }
+.stage-top-right { grid-row: 1 / 2; grid-column: 2 / 3; box-sizing: border-box; }
+.stage-bottom-full { 
+    grid-row: 2 / 3; 
+    grid-column: 1 / 3; 
+    box-sizing: border-box; 
+    position: relative; /* Necessário para a sobreposição do recado */
+}
+
+.stage-item { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1vh 1vw; overflow: hidden; white-space: nowrap; box-sizing: border-box; text-align: center; }
+
+/* Recado (Message) */
+.message { 
+    order: 1; 
+    font-weight: bold;
+    text-align: center; 
+    color: white; 
+    font-size: 5vh; 
+    margin-top: 0;
+    margin-bottom: 0.5vh; 
+    line-height: 1; 
+}
+#timer-message-3 { 
+    font-size: 8vh; 
+    margin-bottom: 1vh; 
+}
+
+/* Display do Relógio Principal (Timer) */
+.timer { 
+    order: 2; 
+    font-weight: 900;
+    line-height: 1; 
+    transition: color 0.3s, text-shadow 0.3s; 
+}
+/* Estilos de Modo Simples */
+.simple-mode .stage-top-left { grid-row: 1 / 3; grid-column: 1 / 3; } 
+.simple-mode .stage-top-right, .simple-mode .stage-bottom-full { display: none !important; }
+
+/* --- NOVOS ESTILOS DE RECADO RÁPIDO --- */
+
+/* Recado na Tela de Palco (Gigante) */
+.quick-message {
+    display: none; /* Escondido por padrão */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    z-index: 10;
+
+    /* Centralização */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    
+    /* Estilo do Texto */
+    font-size: 18vh; /* BEM GRANDE */
+    font-weight: 900;
+    color: #FF0000; /* Cor padrão, será sobrescrita pelo JS */
+    line-height: 1.1;
+    white-space: normal; /* Permite quebra de linha */
+    padding: 2vw;
+    box-sizing: border-box;
+    transition: color 0.3s; /* Transição para a cor */
+}
+
+/* Recado na Pré-visualização (Pequeno) */
+.quick-message-preview {
+    display: none; /* Escondido por padrão */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 900;
+    color: #FF0000; /* Cor padrão, será sobrescrita pelo JS */
+    padding: 10px;
+    box-sizing: border-box;
+    white-space: normal;
+    overflow-y: auto; /* Caso o texto seja mto grande para o preview */
+    transition: color 0.3s;
+}
+
+/* Classe Mágica: Ativa o modo recado */
+.message-overlay-active .quick-message,
+.message-overlay-active .quick-message-preview {
+    display: flex; /* MOSTRA o recado */
+}
+
+.message-overlay-active .timer,
+.message-overlay-active .message,
+.message-overlay-active .timer-preview,
+.message-overlay-active .message-preview {
+    display: none; /* ESCONDE o timer e recado normais */
+}
+
+/* Efeito de piscar para o Recado Rápido */
+.quick-message.blink-quick-message,
+.quick-message-preview.blink-quick-message {
+    animation: blink-animation 0.8s steps(1, start) infinite; /* Reutiliza a animação existente */
+}
+
+/* --- CORREÇÃO DO BOTÃO DE VOLTAR --- */
+.stage-hide-btn {
+    position: fixed; 
+    bottom: 20px; 
+    right: 20px; 
+    opacity: 0.1; 
+    padding: 10px 20px; 
+    font-size: 14px;
+    z-index: 2000; 
+    transition: opacity 0.3s ease;
+}
+.stage-hide-btn:hover {
+    opacity: 1; 
+}
+/* ESTILO PARA O DISPLAY DE VERSÃO */
+.version-display {
+    text-align: center;
+    font-size: 16px;
+    color: #ffffff;
+    margin-top: 15px; /* Adiciona um espaço acima dele */
+}

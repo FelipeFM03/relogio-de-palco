@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relógios de Palco - Controle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="control-panel" class="container">
+        <h1>Configurações dos Relógios</h1>
+
+        <div class="preview-container">
+            <h3>Pré-visualização </h3>
+            <div class="preview-grid">
+                <div id="preview-box-1" class="preview-box preview-top-left">
+                    <p id="preview-message-1" class="message-preview"></p>
+                    <div id="preview-time-1" class="timer-preview">00:00:00</div>
+                </div>
+                <div id="preview-box-2" class="preview-box preview-top-right">
+                    <p id="preview-message-2" class="message-preview"></p>
+                    <div id="preview-time-2" class="timer-preview">00:00:00</div>
+                </div>
+                <div id="preview-box-3" class="preview-box preview-bottom-full">
+                    <p id="preview-message-3" class="message-preview"></p>
+                    <div id="preview-time-3" class="timer-preview">00:00:00</div>
+                    <div id="preview-quick-message" class="quick-message-preview"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="common-controls">
+            <label for="font-size">Tamanho da Fonte Geral (% da Escala Máxima):</label>
+            <input type="range" id="font-size" min="10" max="100" value="70">
+            <span id="font-size-value">70%</span>
+        </div>
+
+        <div id="quick-message-controls" class="timer-controls">
+            <h2>Recado Rápido (Sobrepõe Relógio 3)</h2>
+            <label for="quick-message-text">Mensagem:</label>
+            <input type="text" id="quick-message-text" maxlength="100" placeholder="Digite seu recado aqui...">
+            
+            <div class="input-row" style="margin-top: 10px;">
+                <label for="quick-message-color">Cor da Letra:</label>
+                <input type="color" id="quick-message-color" value="#FF0000">
+            </div>
+
+            <div class="input-row" style="margin-top: 10px;">
+                <input type="checkbox" id="blink-quick-message">
+                <label for="blink-quick-message">Fazer o recado piscar?</label>
+            </div>
+            
+            <label for="quick-message-duration" style="margin-top: 10px;">Exibir por (segundos):</label>
+            <input type="number" id="quick-message-duration" min="1" value="10">
+            
+            <button id="send-quick-message-btn" class="toggle-btn" style="margin-top: 15px;">
+                Enviar Recado para o Palco
+            </button>
+        </div>
+
+        <div id="controls-1" class="timer-controls">
+            <h2>Relógio 1: Hora Atual (Superior Esquerdo)</h2>
+            <div class="input-row">
+                <label for="color-1">Cor:</label>
+                <input type="color" id="color-1" value="#FFFFFF">
+            </div>
+            <label for="message-1">Recado (opcional):</label>
+            <input type="text" id="message-1" maxlength="50" value="HORA ATUAL:" placeholder="Ex: Hora">
+            
+            <button id="fullscreen-hour-btn" class="toggle-btn full-width-btn" style="margin-top: 10px;">
+                Hora em Tela Cheia (Modo Simples)
+            </button>
+        </div>
+        
+        <div id="controls-2" class="timer-controls">
+            <h2>Relógio 2: Tempo do Culto (Superior Direito)</h2>
+            <div class="input-row">
+                <label for="color-2">Cor:</label>
+                <input type="color" id="color-2" value="#2196F3">
+            </div>
+            <label>Definir Hora de Término (HH:MM):</label>
+            <div class="time-inputs">
+                <input type="number" id="hours-2" min="0" max="23" value="21" placeholder="HH">
+                <span>:</span>
+                <input type="number" id="minutes-2" min="0" max="59" value="0" placeholder="MM">
+                <span style="display: none;">:</span>
+                <input type="number" id="seconds-2" min="0" max="59" value="0" placeholder="SS" style="display: none;">
+            </div>
+            <label for="message-2">Recado (opcional):</label>
+            <input type="text" id="message-2" maxlength="50" value="TEMPO CULTO:" placeholder="Ex: Início">
+            <div class="control-buttons">
+                <button id="start-btn-2">Iniciar</button>
+                <button id="reset-btn-2" class="reset-btn">Reiniciar</button>
+                <button id="toggle-alarm-btn-2" class="alarm-toggle-btn">Simular Alarme</button>
+            </div>
+        </div>
+
+        <div id="controls-3" class="timer-controls">
+            <h2>Relógio 3: Tempo da Pessoa (Inferior Completo)</h2>
+            <div class="input-row">
+                <label for="color-3">Cor:</label>
+                <input type="color" id="color-3" value="#4CAF50">
+            </div>
+            <label>Definir Tempo (HH:MM:SS):</label>
+            <div class="time-inputs">
+                <input type="number" id="hours-3" min="0" value="0" placeholder="HH">
+                <span>:</span>
+                <input type="number" id="minutes-3" min="0" max="59" value="10" placeholder="MM">
+                <span>:</span>
+                <input type="number" id="seconds-3" min="0" max="59" value="0" placeholder="SS">
+            </div>
+            <label for="message-3">Recado (opcional):</label>
+            <input type="text" id="message-3" maxlength="50" value="SEU TEMPO:" placeholder="Ex: Finalize">
+            <div class="control-buttons">
+                <button id="start-btn-3">Iniciar</button>
+                <button id="reset-btn-3" class="reset-btn">Reiniciar</button>
+                <button id="toggle-alarm-btn-3" class="alarm-toggle-btn">Simular Alarme</button>
+            </div>
+        </div>
+        
+        <button id="toggle-view-btn" class="toggle-btn full-width-btn">Mostrar Relógios em Tela Cheia</button>
+        <p class="version-display">Versão: 1.1</p>
+    </div>
+
+    <div id="stage-view" class="stage-view hidden">
+        <div class="stage-grid">
+            
+            <div id="stage-display-1" class="stage-item stage-top-left">
+                <p id="timer-message-1" class="message"></p>
+                <div id="timer-display-1" class="timer">00:00:00</div>
+            </div>
+            
+            <div id="stage-display-2" class="stage-item stage-top-right">
+                <p id="timer-message-2" class="message"></p>
+                <div id="timer-display-2" class="timer">00:00:00</div>
+            </div>
+            
+            <div id="stage-display-3" class="stage-item stage-bottom-full">
+                <p id="timer-message-3" class="message"></p>
+                <div id="timer-display-3" class="timer">00:00:00</div>
+                
+                <div id="quick-message-display" class="quick-message"></div>
+            </div>
+        </div>
+        
+        <button id="hide-view-btn" class="toggle-btn stage-hide-btn">Voltar para Configurações</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
